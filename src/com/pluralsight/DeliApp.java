@@ -17,10 +17,49 @@ public class DeliApp {
 
             if (choice == 1) {
                 System.out.println("Starting the order...");
+                showOrderScreen(read);
             } else if (choice == 0) {
                 System.out.println("Thanks for visiting DeliShoeDeli!");
             } else {
                 System.out.println("Invalid option. Please select 1 or 0.");
+            }
+        }
+    }
+
+    public static void showOrderScreen(Scanner read) {
+        int orderChoice = -1;
+
+        while (orderChoice != 0){
+            System.out.println("=== Order Screen ===");
+            System.out.println("1) Add Sandwich");
+            System.out.println("2) Add Drink");
+            System.out.println("3) Add Chips");
+            System.out.println("4) Checkout");
+            System.out.println("0) Cancel Order");
+            System.out.print("Enter your choice: ");
+            orderChoice = read.nextInt();
+
+            System.out.println("Order selection: " + orderChoice);
+            if (orderChoice < 0 || orderChoice > 4) {
+                System.out.println("Invalid option. Please select 0 through 4.");
+            }
+            switch (orderChoice) {
+                case 1:
+                    System.out.println("Opening sandwich customization...");
+                    break;
+
+                case 2:
+                    System.out.println("Opening drink selection...");
+                    break;
+
+                case 3:
+                    System.out.println("Opening chips selection...");
+                    break;
+
+                case 4:
+                    System.out.println("Completing order...");
+                    return;
+
             }
         }
     }
