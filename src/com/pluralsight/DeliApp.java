@@ -27,6 +27,9 @@ public class DeliApp {
     }
 
     public static void showOrderScreen(Scanner read) {
+        Order currentOrder = new Order();
+
+        System.out.println("Items in order: " + currentOrder.getItemCount());
         int orderChoice = -1;
 
         while (orderChoice != 0){
@@ -45,7 +48,9 @@ public class DeliApp {
             }
             switch (orderChoice) {
                 case 1:
-                    System.out.println("Opening sandwich customization...");
+                    currentOrder.addItem();
+                    System.out.println("Sandwich placeholder added!");
+                    System.out.println("Items in order: " + currentOrder.getItemCount());
                     break;
 
                 case 2:
