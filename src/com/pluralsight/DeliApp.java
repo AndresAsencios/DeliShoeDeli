@@ -94,12 +94,34 @@ public class DeliApp {
                     break;
 
                 case 3:
-                    System.out.println("Opening chips selection...");
+                    Chips selectedChips = chooseChips(read);
+
+                    if (selectedChips != null) {
+                        currentOrder.addChips(selectedChips);
+                        currentOrder.addItem();
+
+                        System.out.println("Added chips: "
+                                + selectedChips.getType());
+
+                        System.out.println("Items in order: "
+                                + currentOrder.getItemCount());
+                    }
                     break;
 
                 case 4:
-                    System.out.println("Opening dessert selection...");
-                    return;
+                    Dessert selectedDessert = chooseDessert(read);
+
+                    if (selectedDessert != null) {
+                        currentOrder.addDessert(selectedDessert);
+                        currentOrder.addItem();
+
+                        System.out.println("Added dessert: "
+                                + selectedDessert.getName());
+
+                        System.out.println("Items in order: "
+                                + currentOrder.getItemCount());
+                    }
+                    break;
                 case 5:
                     System.out.println("Completing order...");
                     return;
@@ -522,8 +544,9 @@ public class DeliApp {
         System.out.println("=== Choose a Drink ===");
         System.out.println("1) Coke");
         System.out.println("2) Sprite");
-        System.out.println("3) Lemonade");
-        System.out.println("4) Iced Tea");
+        System.out.println("3) Shawn's Lua Lemonade");
+        System.out.println("4) Zurick's Iced lavender Tea");
+
         System.out.println("0) Cancel");
         System.out.print("Enter your choice: ");
 
@@ -539,10 +562,10 @@ public class DeliApp {
                 flavor = "Sprite";
                 break;
             case 3:
-                flavor = "Lemonade";
+                flavor = "Shaun's Lua Lemonade";
                 break;
             case 4:
-                flavor = "Iced Tea";
+                flavor = "Zurick's Iced lavender Tea";
                 break;
             case 0:
                 return null;
@@ -570,5 +593,68 @@ public class DeliApp {
             case 3 -> "Large";
             default -> "Medium";
         };
+    }
+    private static Chips chooseChips(Scanner read) {
+
+        System.out.println("=== Choose Chips ===");
+        System.out.println("1) Plain");
+        System.out.println("2) BBQ");
+        System.out.println("3) Sour Cream & Onion");
+        System.out.println("4) Salt & Vinegar");
+        System.out.println("0) Cancel");
+        System.out.print("Enter your choice: ");
+
+        int choice = read.nextInt();
+
+        String type;
+
+        switch (choice) {
+            case 1: type = "Plain"; break;
+            case 2: type = "BBQ"; break;
+            case 3: type = "Sour Cream & Onion"; break;
+            case 4: type = "Salt & Vinegar"; break;
+            case 0: return null;
+            default:
+                System.out.println("Invalid chips choice.");
+                return null;
+        }
+
+        return new Chips(type);
+    }
+    private static Dessert chooseDessert(Scanner read) {
+
+        System.out.println("=== Choose Dessert ===");
+        System.out.println("1) Alexis' Chocolate Chip Cookie");
+        System.out.println("2) Hassieb's Baklava");
+        System.out.println("3) Leo's Lemon Cake Slice");
+        System.out.println("4) Fana's Himbasha");
+        System.out.println("0) Cancel");
+        System.out.print("Enter your choice: ");
+
+        int choice = read.nextInt();
+
+        String name;
+
+        switch (choice) {
+            case 1:
+                name = "Chocolate Chip Cookie";
+                break;
+            case 2:
+                name = "Hassieb's Baklava";
+                break;
+            case 3:
+                name = "Leo's Lemon Cake Slice";
+                break;
+            case 4:
+                name = "Fana's Himbasha";
+                break;
+            case 0:
+                return null;
+            default:
+                System.out.println("Invalid dessert choice.");
+                return null;
+        }
+
+        return new Dessert(name);
     }
 }
