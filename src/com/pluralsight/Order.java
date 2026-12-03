@@ -16,7 +16,13 @@ public class Order {
         return itemCount;
     }
 
-    public void addSandwich(String sandwichName) {
+    public void addSandwich(Sandwich sandwichName) {
         sandwiches.add(sandwichName);
+    }
+    public int getSandwichCount() {
+        return sandwiches.size();
+    }
+    public Sandwich getSandwich(int index) {
+        return sandwiches.get(index);
     }
 }
