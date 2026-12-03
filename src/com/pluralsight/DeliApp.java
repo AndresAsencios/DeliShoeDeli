@@ -32,7 +32,7 @@ public class DeliApp {
         System.out.println("Items in order: " + currentOrder.getItemCount());
         int orderChoice = -1;
 
-        while (orderChoice != 0){
+        while (orderChoice != 0) {
             System.out.println("=== Order Screen ===");
             System.out.println("1) Add Sandwich");
             System.out.println("2) Add Drink");
@@ -50,12 +50,21 @@ public class DeliApp {
                 case 1:
                     Sandwich selectedSandwich = showSandwichMenu(read);
 
-                    if(selectedSandwich != null) {
+                    if (selectedSandwich != null) {
+
+                        if (selectedSandwich.getName().equals("Build Your Own Sandwich")) {
+                            chooseSandwichMeat(read, selectedSandwich);
+                            chooseSandwichCheese(read, selectedSandwich);
+                        }
+                        chooseSandwichTopping(read, selectedSandwich);
+
                         currentOrder.addSandwich(selectedSandwich);
                         currentOrder.addItem();
 
                         System.out.println("Added: " + selectedSandwich.getSize()
                                 + "\" " + selectedSandwich.getName());
+                        System.out.println("Bread: " + selectedSandwich.getBread());
+                        System.out.println("Toppings: " + selectedSandwich.getToppings());
                         System.out.println("Items in order: " + currentOrder.getItemCount());
                     }
                     break;
@@ -75,6 +84,7 @@ public class DeliApp {
             }
         }
     }
+
     public static Sandwich showSandwichMenu(Scanner read) {
         System.out.println("=== Sandwich Menu ===");
         System.out.println("1) Thuan's Tofu Bánh Mì");
@@ -99,34 +109,130 @@ public class DeliApp {
         }
 
         int selectedSize = chooseSandwichSize(read);
+        String selectedBread = chooseSandwichBread(read);
 
         switch (sandwichChoice) {
             case 1:
-                return new Sandwich("Thuan's Tofu Bánh Mì", selectedSize, "Wheat");
+                Sandwich banhMi = new Sandwich(
+                        "Thuan's Tofu Bánh Mì",
+                        selectedSize,
+                        selectedBread
+                );
 
+                banhMi.addTopping("Tofu");
+                banhMi.addTopping("Cucumbers");
+                banhMi.addTopping("Jalapeños");
+                banhMi.addTopping("Pickled Carrots");
+                banhMi.addTopping("Daikon");
+                banhMi.addTopping("Cilantro");
+                banhMi.addTopping("Mayo");
+
+                return banhMi;
             case 2:
-                return new Sandwich("Sama's Halal Chicken Sandwich", selectedSize, "Wheat");
+                Sandwich halalChicken = new Sandwich(
+                        "Sama's Halal Chicken Sandwich",
+                        selectedSize,
+                        selectedBread
+                );
+
+                halalChicken.addTopping("Chicken");
+                halalChicken.addTopping("Lettuce");
+                halalChicken.addTopping("Tomatoes");
+                halalChicken.addTopping("Cucumbers");
+                halalChicken.addTopping("Onions");
+                halalChicken.addTopping("Mayo");
+
+                return halalChicken;
 
             case 3:
-                return new Sandwich("Andres' BBQ Beef Brisket Sandwich", selectedSize, "Wheat");
+                Sandwich brisket = new Sandwich(
+                        "Andres' BBQ Beef Brisket Sandwich",
+                        selectedSize,
+                        selectedBread
+                );
 
+                brisket.addTopping("BBQ Beef Brisket");
+                brisket.addTopping("Cheddar");
+                brisket.addTopping("Onions");
+                brisket.addTopping("Pickles");
+                brisket.addTopping("BBQ Sauce");
+
+                return brisket;
             case 4:
-                return new Sandwich("Michael's Tocino Gamble Breakfast Sandwich", selectedSize, "Wheat");
+                Sandwich tocino = new Sandwich(
+                        "Michael's Tocino Gamble Breakfast Sandwich",
+                        selectedSize,
+                        selectedBread
+                );
 
+                tocino.addTopping("Pork Tocino");
+                tocino.addTopping("Egg");
+                tocino.addTopping("Cheddar");
+                tocino.addTopping("Onions");
+                tocino.addTopping("Mayo");
+
+                return tocino;
             case 5:
-                return new Sandwich("Ron's Spicy Meat Lover's Sandwich", selectedSize, "Wheat");
+                Sandwich ronsSandwich = new Sandwich(
+                        "Ron's Spicy Meat Lover's Sandwich",
+                        selectedSize,
+                        selectedBread
+                );
+
+                ronsSandwich.addTopping("Salami");
+                ronsSandwich.addTopping("Ham");
+                ronsSandwich.addTopping("Bacon");
+                ronsSandwich.addTopping("Provolone");
+                ronsSandwich.addTopping("Jalapeños");
+                ronsSandwich.addTopping("Peppers");
+                ronsSandwich.addTopping("Mustard");
+
+                return ronsSandwich;
 
             case 6:
-                return new Sandwich("Will's Croissant Egg Sandwich", selectedSize, "Wheat");
+                Sandwich willsSandwich = new Sandwich(
+                        "Will's Croissant Egg Sandwich",
+                        selectedSize,
+                        selectedBread
+                );
 
+                willsSandwich.addTopping("Egg");
+                willsSandwich.addTopping("Bacon");
+                willsSandwich.addTopping("Swiss");
+                willsSandwich.addTopping("Mayo");
+
+                return willsSandwich;
             case 7:
-                return new Sandwich("Jofre's Cheese Steak Sandwich", selectedSize, "Wheat");
+                Sandwich jofresSandwich = new Sandwich(
+                        "Jofre's Cheese Steak Sandwich",
+                        selectedSize,
+                        selectedBread
+                );
+
+                jofresSandwich.addTopping("Steak");
+                jofresSandwich.addTopping("Provolone");
+                jofresSandwich.addTopping("Onions");
+                jofresSandwich.addTopping("Peppers");
+                jofresSandwich.addTopping("Mushrooms");
+                jofresSandwich.addTopping("Mayo");
+
+                return jofresSandwich;
 
             case 8:
-                return new Sandwich("Jack's Bombastic Buttered Grilled Cheese", selectedSize, "Wheat");
+                Sandwich jacksSandwich = new Sandwich(
+                        "Jack's BOMBastic Buttered Grilled Cheese",
+                        selectedSize,
+                        selectedBread
+                );
 
+                jacksSandwich.addTopping("American");
+                jacksSandwich.addTopping("Cheddar");
+                jacksSandwich.addTopping("Swiss");
+                jacksSandwich.addTopping("Butter");
+
+                return jacksSandwich;
             case 9:
-                return new Sandwich("Build Your Own Sandwich", selectedSize, "Wheat");
+                return new Sandwich("Build Your Own Sandwich", selectedSize, selectedBread);
 
             case 0:
                 System.out.println("Returning to Order Screen...");
@@ -137,6 +243,7 @@ public class DeliApp {
                 return null;
         }
     }
+
     public static int chooseSandwichSize(Scanner read) {
         System.out.println("=== Choose Sandwich Size ===");
         System.out.println("1) 4 inch");
@@ -156,6 +263,135 @@ public class DeliApp {
             default:
                 System.out.println("Invalid size. Defaulting to 8 inches.");
                 return 8;
+        }
+    }
+
+    public static String chooseSandwichBread(Scanner read) {
+        System.out.println("=== Choose Bread ===");
+        System.out.println("1) White");
+        System.out.println("2) Wheat");
+        System.out.println("3) Rye");
+        System.out.println("4) Wrap");
+        System.out.print("Enter your choice: ");
+
+        int breadChoice = read.nextInt();
+
+        switch (breadChoice) {
+            case 1:
+                return "White";
+            case 2:
+                return "Wheat";
+            case 3:
+                return "Rye";
+            case 4:
+                return "Wrap";
+            default:
+                System.out.println("Invalid bread choice. Defaulting to White.");
+                return "White";
+        }
+    }
+
+    public static void chooseSandwichTopping(Scanner read, Sandwich sandwich) {
+
+        int toppingChoice = -1;
+
+        while (toppingChoice != 0) {
+
+            System.out.println("=== Choose a Topping ===");
+            System.out.println("1) Lettuce");
+            System.out.println("2) Peppers");
+            System.out.println("3) Onions");
+            System.out.println("4) Tomatoes");
+            System.out.println("5) Jalapeños");
+            System.out.println("6) Cucumbers");
+            System.out.println("7) Pickles");
+            System.out.println("8) Guacamole");
+            System.out.println("9) Mushrooms");
+            System.out.println("0) Done adding toppings");
+            System.out.print("Enter your choice: ");
+
+            toppingChoice = read.nextInt();
+
+            switch (toppingChoice) {
+                case 1:
+                    sandwich.addTopping("Lettuce");
+                    break;
+                case 2:
+                    sandwich.addTopping("Peppers");
+                    break;
+                case 3:
+                    sandwich.addTopping("Onions");
+                    break;
+                case 4:
+                    sandwich.addTopping("Tomatoes");
+                    break;
+                case 5:
+                    sandwich.addTopping("Jalapeños");
+                    break;
+                case 6:
+                    sandwich.addTopping("Cucumbers");
+                    break;
+                case 7:
+                    sandwich.addTopping("Pickles");
+                    break;
+                case 8:
+                    sandwich.addTopping("Guacamole");
+                    break;
+                case 9:
+                    sandwich.addTopping("Mushrooms");
+                    break;
+                case 0:
+                    System.out.println("Topping selection complete.");
+                    break;
+                default:
+                    System.out.println("Invalid topping choice.");
+            }
+        }
+    }
+    public static void chooseSandwichMeat(Scanner read, Sandwich sandwich) {
+        System.out.println("=== Choose a Meat ===");
+        System.out.println("1) Steak");
+        System.out.println("2) Ham");
+        System.out.println("3) Salami");
+        System.out.println("4) Roast Beef");
+        System.out.println("5) Chicken");
+        System.out.println("6) Bacon");
+        System.out.println("0) No Meat");
+        System.out.print("Enter your choice: ");
+
+        int meatChoice = read.nextInt();
+
+        switch (meatChoice) {
+            case 1: sandwich.addTopping("Steak"); break;
+            case 2: sandwich.addTopping("Ham"); break;
+            case 3: sandwich.addTopping("Salami"); break;
+            case 4: sandwich.addTopping("Roast Beef"); break;
+            case 5: sandwich.addTopping("Chicken"); break;
+            case 6: sandwich.addTopping("Bacon"); break;
+            case 0: break;
+            default:
+                System.out.println("Invalid meat choice.");
+        }
+    }
+    public static void chooseSandwichCheese(Scanner read, Sandwich sandwich) {
+        System.out.println("=== Choose a Cheese ===");
+        System.out.println("1) American");
+        System.out.println("2) Provolone");
+        System.out.println("3) Cheddar");
+        System.out.println("4) Swiss");
+        System.out.println("0) No Cheese");
+        System.out.print("Enter your choice: ");
+
+        int cheeseChoice = read.nextInt();
+
+        switch (cheeseChoice) {
+            case 1: sandwich.addTopping("American"); break;
+            case 2: sandwich.addTopping("Provolone"); break;
+            case 3: sandwich.addTopping("Cheddar"); break;
+            case 4: sandwich.addTopping("Swiss"); break;
+            case 0: break;
+            default:
+                System.out.println("Invalid cheese choice.");
         }
     }
 }
