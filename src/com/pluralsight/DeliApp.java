@@ -58,6 +58,13 @@ public class DeliApp {
                         }
                         chooseSandwichTopping(read, selectedSandwich);
 
+                        String selectedSauce = chooseSandwichSauce(read);
+
+                        if (!selectedSauce.equals("No Sauce")) {
+                            selectedSandwich.addTopping(selectedSauce);
+                        }
+                        removeSandwichTopping(read, selectedSandwich);
+
                         currentOrder.addSandwich(selectedSandwich);
                         currentOrder.addItem();
 
@@ -348,6 +355,7 @@ public class DeliApp {
             }
         }
     }
+
     public static void chooseSandwichMeat(Scanner read, Sandwich sandwich) {
         System.out.println("=== Choose a Meat ===");
         System.out.println("1) Steak");
@@ -362,17 +370,31 @@ public class DeliApp {
         int meatChoice = read.nextInt();
 
         switch (meatChoice) {
-            case 1: sandwich.addTopping("Steak"); break;
-            case 2: sandwich.addTopping("Ham"); break;
-            case 3: sandwich.addTopping("Salami"); break;
-            case 4: sandwich.addTopping("Roast Beef"); break;
-            case 5: sandwich.addTopping("Chicken"); break;
-            case 6: sandwich.addTopping("Bacon"); break;
-            case 0: break;
+            case 1:
+                sandwich.addTopping("Steak");
+                break;
+            case 2:
+                sandwich.addTopping("Ham");
+                break;
+            case 3:
+                sandwich.addTopping("Salami");
+                break;
+            case 4:
+                sandwich.addTopping("Roast Beef");
+                break;
+            case 5:
+                sandwich.addTopping("Chicken");
+                break;
+            case 6:
+                sandwich.addTopping("Bacon");
+                break;
+            case 0:
+                break;
             default:
                 System.out.println("Invalid meat choice.");
         }
     }
+
     public static void chooseSandwichCheese(Scanner read, Sandwich sandwich) {
         System.out.println("=== Choose a Cheese ===");
         System.out.println("1) American");
@@ -385,13 +407,77 @@ public class DeliApp {
         int cheeseChoice = read.nextInt();
 
         switch (cheeseChoice) {
-            case 1: sandwich.addTopping("American"); break;
-            case 2: sandwich.addTopping("Provolone"); break;
-            case 3: sandwich.addTopping("Cheddar"); break;
-            case 4: sandwich.addTopping("Swiss"); break;
-            case 0: break;
+            case 1:
+                sandwich.addTopping("American");
+                break;
+            case 2:
+                sandwich.addTopping("Provolone");
+                break;
+            case 3:
+                sandwich.addTopping("Cheddar");
+                break;
+            case 4:
+                sandwich.addTopping("Swiss");
+                break;
+            case 0:
+                break;
             default:
                 System.out.println("Invalid cheese choice.");
+        }
+    }
+
+    private static String chooseSandwichSauce(Scanner read) {
+
+        System.out.println("\nChoose a sauce:");
+        System.out.println("1. Mayo");
+        System.out.println("2. Mustard");
+        System.out.println("3. Ketchup");
+        System.out.println("4. Ranch");
+        System.out.println("5. Thousand Island");
+        System.out.println("6. Vinaigrette");
+        System.out.println("0. No Sauce");
+
+        System.out.print("Enter your choice: ");
+        int choice = read.nextInt();
+
+        return switch (choice) {
+            case 1 -> "Mayo";
+            case 2 -> "Mustard";
+            case 3 -> "Ketchup";
+            case 4 -> "Ranch";
+            case 5 -> "Thousand Island";
+            case 6 -> "Vinaigrette";
+            default -> "No Sauce";
+        };
+    }
+
+    private static void removeSandwichTopping(
+            Scanner read, Sandwich sandwich) {
+
+        int choice = -1;
+
+        while (choice != 0) {
+
+            System.out.println("=== Remove a Topping ===");
+
+            for (int i = 0; i < sandwich.getToppings().size(); i++) {
+                System.out.println(
+                        (i + 1) + ") " + sandwich.getToppings().get(i)
+                );
+            }
+
+            System.out.println("0) Done removing toppings");
+            System.out.print("Enter your choice: ");
+
+            choice = read.nextInt();
+
+            if (choice >= 1 && choice <= sandwich.getToppings().size()) {
+                String topping = sandwich.getToppings().get(choice - 1);
+                sandwich.removeTopping(topping);
+                System.out.println("Removed: " + topping);
+            } else if (choice != 0) {
+                System.out.println("Invalid topping choice.");
+            }
         }
     }
 }
