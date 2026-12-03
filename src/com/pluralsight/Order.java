@@ -8,6 +8,8 @@ public class Order {
 
     private ArrayList<Sandwich> sandwiches = new ArrayList<>();
     private ArrayList<Drink> drinks = new ArrayList<>();
+    private ArrayList<Chips> chips = new ArrayList<>();
+    private ArrayList<Dessert> desserts = new ArrayList<>();
 
 
     public void addItem() {
@@ -29,5 +31,12 @@ public class Order {
     }
     public void addDrink(Drink drink) {
         drinks.add(drink);
+    }
+    public void addChips(Chips selectedChips) {
+        chips.add(selectedChips);
+    }
+
+    public void addDessert(Dessert selectedDessert) {
+        desserts.add(selectedDessert);
     }
 }

@@ -37,14 +37,15 @@ public class DeliApp {
             System.out.println("1) Add Sandwich");
             System.out.println("2) Add Drink");
             System.out.println("3) Add Chips");
-            System.out.println("4) Checkout");
+            System.out.println("4) Add Dessert");
+            System.out.println("5) Checkout");
             System.out.println("0) Cancel Order");
             System.out.print("Enter your choice: ");
             orderChoice = read.nextInt();
 
             System.out.println("Order selection: " + orderChoice);
-            if (orderChoice < 0 || orderChoice > 4) {
-                System.out.println("Invalid option. Please select 0 through 4.");
+            if (orderChoice < 0 || orderChoice > 5) {
+                System.out.println("Invalid option. Please select 0 through 5.");
             }
             switch (orderChoice) {
                 case 1:
@@ -97,6 +98,9 @@ public class DeliApp {
                     break;
 
                 case 4:
+                    System.out.println("Opening dessert selection...");
+                    return;
+                case 5:
                     System.out.println("Completing order...");
                     return;
 
@@ -114,7 +118,8 @@ public class DeliApp {
         System.out.println("6) Will's Croissant Egg Sandwich");
         System.out.println("7) Jofre's Cheese Steak Sandwich");
         System.out.println("8) Jack's Bombastic Buttered Grilled Cheese");
-        System.out.println("9) Build Your Own Sandwich");
+        System.out.println("9) Remsey's Full Stack");
+        System.out.println("10) Build Your Own Sandwich");
         System.out.println("0) Back to Order Screen");
         int sandwichChoice = read.nextInt();
         if (sandwichChoice == 0) {
@@ -122,8 +127,8 @@ public class DeliApp {
             return null;
         }
 
-        if (sandwichChoice < 1 || sandwichChoice > 9) {
-            System.out.println("Invalid sandwich option. Please choose 0 through 9.");
+        if (sandwichChoice < 1 || sandwichChoice > 10) {
+            System.out.println("Invalid sandwich option. Please choose 0 through 10.");
             return null;
         }
 
@@ -250,15 +255,35 @@ public class DeliApp {
                 jacksSandwich.addTopping("Butter");
 
                 return jacksSandwich;
+
             case 9:
+                Sandwich remseysSandwich = new Sandwich(
+                        "Remsey's Full Stack",
+                        selectedSize,
+                        selectedBread
+                );
+                remseysSandwich.addTopping("Roast Beef");
+                remseysSandwich.addTopping("Bacon");
+                remseysSandwich.addTopping("Gouda");
+                remseysSandwich.addTopping("Extra Gouda");
+                remseysSandwich.addTopping("Caramelized Onions");
+                remseysSandwich.addTopping("Lettuce");
+                remseysSandwich.addTopping("Tomatoes");
+                remseysSandwich.addTopping("Pickles");
+                remseysSandwich.addTopping("Django's Special Sauce");
+
+                return remseysSandwich;
+
+            case 10:
                 return new Sandwich("Build Your Own Sandwich", selectedSize, selectedBread);
+
 
             case 0:
                 System.out.println("Returning to Order Screen...");
                 return null;
 
             default:
-                System.out.println("Invalid sandwich option. Please choose 0 through 9.");
+                System.out.println("Invalid sandwich option. Please choose 0 through 10.");
                 return null;
         }
     }
