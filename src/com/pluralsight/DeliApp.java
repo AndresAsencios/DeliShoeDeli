@@ -77,7 +77,19 @@ public class DeliApp {
                     break;
 
                 case 2:
-                    System.out.println("Opening drink selection...");
+                    Drink selectedDrink = chooseDrink(read);
+
+                    if (selectedDrink != null) {
+                        currentOrder.addDrink(selectedDrink);
+                        currentOrder.addItem();
+
+                        System.out.println("Added drink: "
+                                + selectedDrink.getSize()
+                                + " " + selectedDrink.getFlavor());
+
+                        System.out.println("Items in order: "
+                                + currentOrder.getItemCount());
+                    }
                     break;
 
                 case 3:
@@ -479,5 +491,59 @@ public class DeliApp {
                 System.out.println("Invalid topping choice.");
             }
         }
+    }
+    private static Drink chooseDrink(Scanner read) {
+
+        System.out.println("=== Choose a Drink ===");
+        System.out.println("1) Coke");
+        System.out.println("2) Sprite");
+        System.out.println("3) Lemonade");
+        System.out.println("4) Iced Tea");
+        System.out.println("0) Cancel");
+        System.out.print("Enter your choice: ");
+
+        int choice = read.nextInt();
+
+        String flavor;
+
+        switch (choice) {
+            case 1:
+                flavor = "Coke";
+                break;
+            case 2:
+                flavor = "Sprite";
+                break;
+            case 3:
+                flavor = "Lemonade";
+                break;
+            case 4:
+                flavor = "Iced Tea";
+                break;
+            case 0:
+                return null;
+            default:
+                System.out.println("Invalid drink choice.");
+                return null;
+        }
+
+        String size = chooseDrinkSize(read);
+        return new Drink(size, flavor);
+    }
+    private static String chooseDrinkSize(Scanner read) {
+
+        System.out.println("=== Choose Drink Size ===");
+        System.out.println("1) Small");
+        System.out.println("2) Medium");
+        System.out.println("3) Large");
+        System.out.print("Enter your choice: ");
+
+        int choice = read.nextInt();
+
+        return switch (choice) {
+            case 1 -> "Small";
+            case 2 -> "Medium";
+            case 3 -> "Large";
+            default -> "Medium";
+        };
     }
 }
