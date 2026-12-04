@@ -7,6 +7,7 @@ public class Sandwich implements PricedItem {
     private String name;
     private int size;
     private String bread;
+    private boolean toasted = false;
     private ArrayList<String> toppings = new ArrayList<>();
 
     private int extraMeatCount = 0;
@@ -28,6 +29,13 @@ public class Sandwich implements PricedItem {
 
     public String getBread() {
         return bread;
+    }
+    public void setToasted(boolean toasted) {
+        this.toasted = toasted;
+    }
+
+    public boolean isToasted() {
+        return toasted;
     }
 
     public ArrayList<String> getToppings() {

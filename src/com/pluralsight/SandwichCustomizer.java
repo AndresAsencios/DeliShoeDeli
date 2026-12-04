@@ -1,4 +1,3 @@
-
 package com.pluralsight;
 
 import java.util.Scanner;
@@ -6,15 +5,17 @@ import java.util.Scanner;
 public class SandwichCustomizer {
 
     public static void chooseSandwichMeat(Scanner read, Sandwich sandwich) {
-        System.out.println("=== Choose a Meat ===");
-        System.out.println("1) Steak");
-        System.out.println("2) Ham");
-        System.out.println("3) Salami");
-        System.out.println("4) Roast Beef");
-        System.out.println("5) Chicken");
-        System.out.println("6) Bacon");
-        System.out.println("0) No Meat");
-        System.out.print("Enter your choice: ");
+        ConsoleUI.showHeader("Choose Your Meat");
+
+        ConsoleUI.showOption(1, "Steak");
+        ConsoleUI.showOption(2, "Ham");
+        ConsoleUI.showOption(3, "Salami");
+        ConsoleUI.showOption(4, "Roast Beef");
+        ConsoleUI.showOption(5, "Chicken");
+        ConsoleUI.showOption(6, "Bacon");
+
+        ConsoleUI.showDivider();
+        ConsoleUI.showPrompt("Select your meat: ");
 
         String meat = switch (read.nextInt()) {
             case 1 -> "Steak";
@@ -46,14 +47,20 @@ public class SandwichCustomizer {
         }
     }
 
-    public static void chooseSandwichCheese(Scanner read, Sandwich sandwich) {
-        System.out.println("=== Choose a Cheese ===");
-        System.out.println("1) American");
-        System.out.println("2) Provolone");
-        System.out.println("3) Cheddar");
-        System.out.println("4) Swiss");
-        System.out.println("0) No Cheese");
-        System.out.print("Enter your choice: ");
+
+    public static void chooseSandwichCheese(
+            Scanner read, Sandwich sandwich) {
+
+        ConsoleUI.showHeader("Choose Your Cheese");
+
+        ConsoleUI.showOption(1, "American");
+        ConsoleUI.showOption(2, "Provolone");
+        ConsoleUI.showOption(3, "Cheddar");
+        ConsoleUI.showOption(4, "Swiss");
+        ConsoleUI.showOption(0, "No Cheese");
+
+        ConsoleUI.showDivider();
+        ConsoleUI.showPrompt("Select your cheese: ");
 
         String cheese = switch (read.nextInt()) {
             case 1 -> "American";
@@ -68,9 +75,13 @@ public class SandwichCustomizer {
         }
 
         sandwich.addTopping(cheese);
+        ConsoleUI.showSuccess("Added " + cheese);
 
         for (int i = 0; i < 2; i++) {
-            System.out.print("Would you like extra cheese? (yes/no): ");
+
+            ConsoleUI.showPrompt(
+                    "Would you like extra cheese? (yes/no): "
+            );
 
             if (!read.next().equalsIgnoreCase("yes")) {
                 break;
@@ -78,26 +89,40 @@ public class SandwichCustomizer {
 
             if (sandwich.addExtraCheese()) {
                 sandwich.addTopping("Extra " + cheese);
-                System.out.println("Added Extra " + cheese);
+                ConsoleUI.showSuccess("Added Extra " + cheese);
             }
         }
     }
 
+
+
     public static void chooseSignatureExtraMeat(
             Scanner read, Sandwich sandwich) {
 
-        System.out.println("=== Add Extra Meat ===");
-        System.out.println("1) Steak");
-        System.out.println("2) Ham");
-        System.out.println("3) Salami");
-        System.out.println("4) Roast Beef");
-        System.out.println("5) Chicken");
-        System.out.println("6) Bacon");
-        System.out.println("0) No Extra Meat");
-
         for (int i = 0; i < 2; i++) {
-            System.out.print("Choose extra meat: ");
+
+            ConsoleUI.showHeader("Add Extra Meat");
+
+            ConsoleUI.showInfo(
+                    "You can add up to 2 extra meat portions."
+            );
+
+            ConsoleUI.showOption(1, "Extra Steak");
+            ConsoleUI.showOption(2, "Extra Ham");
+            ConsoleUI.showOption(3, "Extra Salami");
+            ConsoleUI.showOption(4, "Extra Roast Beef");
+            ConsoleUI.showOption(5, "Extra Chicken");
+            ConsoleUI.showOption(6, "Extra Bacon");
+            ConsoleUI.showOption(0, "No More Extra Meat");
+
+            ConsoleUI.showDivider();
+            ConsoleUI.showPrompt("Select extra meat: ");
+
             int choice = read.nextInt();
+
+            if (choice == 0) {
+                return;
+            }
 
             String meat = switch (choice) {
                 case 1 -> "Steak";
@@ -109,36 +134,46 @@ public class SandwichCustomizer {
                 default -> "";
             };
 
-            if (choice == 0) {
-                return;
-            }
-
             if (meat.isEmpty()) {
-                System.out.println("Invalid choice.");
+                ConsoleUI.showError("Invalid meat choice.");
                 i--;
                 continue;
             }
 
             if (sandwich.addExtraMeat()) {
                 sandwich.addTopping("Extra " + meat);
-                System.out.println("Added Extra " + meat);
+                ConsoleUI.showSuccess("Added Extra " + meat);
             }
         }
     }
 
+
+
     public static void chooseSignatureExtraCheese(
             Scanner read, Sandwich sandwich) {
 
-        System.out.println("=== Add Extra Cheese ===");
-        System.out.println("1) American");
-        System.out.println("2) Provolone");
-        System.out.println("3) Cheddar");
-        System.out.println("4) Swiss");
-        System.out.println("0) No Extra Cheese");
-
         for (int i = 0; i < 2; i++) {
-            System.out.print("Choose extra cheese: ");
+
+            ConsoleUI.showHeader("Add Extra Cheese");
+
+            ConsoleUI.showInfo(
+                    "You can add up to 2 extra cheese portions."
+            );
+
+            ConsoleUI.showOption(1, "Extra American");
+            ConsoleUI.showOption(2, "Extra Provolone");
+            ConsoleUI.showOption(3, "Extra Cheddar");
+            ConsoleUI.showOption(4, "Extra Swiss");
+            ConsoleUI.showOption(0, "No More Extra Cheese");
+
+            ConsoleUI.showDivider();
+            ConsoleUI.showPrompt("Select extra cheese: ");
+
             int choice = read.nextInt();
+
+            if (choice == 0) {
+                return;
+            }
 
             String cheese = switch (choice) {
                 case 1 -> "American";
@@ -148,22 +183,19 @@ public class SandwichCustomizer {
                 default -> "";
             };
 
-            if (choice == 0) {
-                return;
-            }
-
             if (cheese.isEmpty()) {
-                System.out.println("Invalid choice.");
+                ConsoleUI.showError("Invalid cheese choice.");
                 i--;
                 continue;
             }
 
             if (sandwich.addExtraCheese()) {
                 sandwich.addTopping("Extra " + cheese);
-                System.out.println("Added Extra " + cheese);
+                ConsoleUI.showSuccess("Added Extra " + cheese);
             }
         }
     }
+
 
     public static void chooseSandwichTopping(
             Scanner read, Sandwich sandwich) {
@@ -171,18 +203,24 @@ public class SandwichCustomizer {
         int choice = -1;
 
         while (choice != 0) {
-            System.out.println("=== Choose a Topping ===");
-            System.out.println("1) Lettuce");
-            System.out.println("2) Peppers");
-            System.out.println("3) Onions");
-            System.out.println("4) Tomatoes");
-            System.out.println("5) Jalapeños");
-            System.out.println("6) Cucumbers");
-            System.out.println("7) Pickles");
-            System.out.println("8) Guacamole");
-            System.out.println("9) Mushrooms");
-            System.out.println("0) Done adding toppings");
-            System.out.print("Enter your choice: ");
+
+            ConsoleUI.showHeader("Customize Your Toppings");
+
+            ConsoleUI.showInfo("All toppings are included!");
+
+            ConsoleUI.showOption(1, "Lettuce");
+            ConsoleUI.showOption(2, "Peppers");
+            ConsoleUI.showOption(3, "Onions");
+            ConsoleUI.showOption(4, "Tomatoes");
+            ConsoleUI.showOption(5, "Jalapeños");
+            ConsoleUI.showOption(6, "Cucumbers");
+            ConsoleUI.showOption(7, "Pickles");
+            ConsoleUI.showOption(8, "Guacamole");
+            ConsoleUI.showOption(9, "Mushrooms");
+            ConsoleUI.showOption(0, "Done Adding Toppings");
+
+            ConsoleUI.showDivider();
+            ConsoleUI.showPrompt("Select a topping: ");
 
             choice = read.nextInt();
 
@@ -201,24 +239,33 @@ public class SandwichCustomizer {
 
             if (!topping.isEmpty()) {
                 sandwich.addTopping(topping);
+                ConsoleUI.showSuccess("Added " + topping);
             } else if (choice != 0) {
-                System.out.println("Invalid topping choice.");
+                ConsoleUI.showError("Invalid topping choice.");
             }
         }
     }
 
-    public static String chooseSandwichSauce(Scanner read) {
-        System.out.println("=== Choose a Sauce ===");
-        System.out.println("1) Mayo");
-        System.out.println("2) Mustard");
-        System.out.println("3) Ketchup");
-        System.out.println("4) Ranch");
-        System.out.println("5) Thousand Island");
-        System.out.println("6) Vinaigrette");
-        System.out.println("0) No Sauce");
-        System.out.print("Enter your choice: ");
 
-        return switch (read.nextInt()) {
+
+    public static String chooseSandwichSauce(Scanner read) {
+
+        ConsoleUI.showHeader("Choose Your Sauce");
+
+        ConsoleUI.showInfo("Add the perfect finishing touch!");
+
+        ConsoleUI.showOption(1, "Mayo");
+        ConsoleUI.showOption(2, "Mustard");
+        ConsoleUI.showOption(3, "Ketchup");
+        ConsoleUI.showOption(4, "Ranch");
+        ConsoleUI.showOption(5, "Thousand Island");
+        ConsoleUI.showOption(6, "Vinaigrette");
+        ConsoleUI.showOption(0, "No Sauce");
+
+        ConsoleUI.showDivider();
+        ConsoleUI.showPrompt("Select your sauce: ");
+
+        String sauce = switch (read.nextInt()) {
             case 1 -> "Mayo";
             case 2 -> "Mustard";
             case 3 -> "Ketchup";
@@ -227,7 +274,16 @@ public class SandwichCustomizer {
             case 6 -> "Vinaigrette";
             default -> "No Sauce";
         };
+
+        if (sauce.equals("No Sauce")) {
+            ConsoleUI.showInfo("No additional sauce selected.");
+        } else {
+            ConsoleUI.showSuccess("Selected " + sauce);
+        }
+
+        return sauce;
     }
+
 
     public static void removeSandwichTopping(
             Scanner read, Sandwich sandwich) {
@@ -235,25 +291,45 @@ public class SandwichCustomizer {
         int choice = -1;
 
         while (choice != 0) {
-            System.out.println("=== Remove a Topping ===");
+
+            ConsoleUI.showHeader("Remove a Topping");
+
+            ConsoleUI.showInfo(
+                    "Select an ingredient to remove from your sandwich."
+            );
+
+            if (sandwich.getToppings().isEmpty()) {
+                ConsoleUI.showInfo("No toppings to remove.");
+                return;
+            }
 
             for (int i = 0; i < sandwich.getToppings().size(); i++) {
-                System.out.println(
-                        (i + 1) + ") " + sandwich.getToppings().get(i)
+                ConsoleUI.showOption(
+                        i + 1,
+                        sandwich.getToppings().get(i)
                 );
             }
 
-            System.out.println("0) Done removing toppings");
-            System.out.print("Enter your choice: ");
+            ConsoleUI.showOption(0, "Done Removing Toppings");
+
+            ConsoleUI.showDivider();
+            ConsoleUI.showPrompt("Select a topping to remove: ");
 
             choice = read.nextInt();
 
-            if (choice >= 1 && choice <= sandwich.getToppings().size()) {
-                String topping = sandwich.getToppings().get(choice - 1);
+            if (choice >= 1
+                    && choice <= sandwich.getToppings().size()) {
+
+                String topping =
+                        sandwich.getToppings().get(choice - 1);
+
                 sandwich.removeTopping(topping);
-                System.out.println("Removed: " + topping);
+
+                ConsoleUI.showSuccess("Removed: " + topping);
+
             } else if (choice != 0) {
-                System.out.println("Invalid topping choice.");
+
+                ConsoleUI.showError("Invalid topping choice.");
             }
         }
     }

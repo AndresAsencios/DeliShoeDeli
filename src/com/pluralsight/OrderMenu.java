@@ -67,6 +67,31 @@ public class OrderMenu {
                         SandwichCustomizer.removeSandwichTopping(
                                 read, selectedSandwich);
 
+                        ConsoleUI.showHeader("Toast Your Sandwich?");
+
+                        ConsoleUI.showOption(1, "Yes, Toasted");
+                        ConsoleUI.showOption(2, "No, Not Toasted");
+
+                        ConsoleUI.showDivider();
+                        ConsoleUI.showPrompt("Select an option: ");
+
+                        int toastChoice = read.nextInt();
+
+                        while (toastChoice != 1 && toastChoice != 2) {
+                            ConsoleUI.showError("Please select 1 or 2.");
+                            ConsoleUI.showPrompt("Select an option: ");
+                            toastChoice = read.nextInt();
+                        }
+
+                        selectedSandwich.setToasted(toastChoice == 1);
+
+                        if (selectedSandwich.isToasted()) {
+                            ConsoleUI.showSuccess("Sandwich will be toasted!");
+                        } else {
+                            ConsoleUI.showInfo("Sandwich will not be toasted.");
+                        }
+
+
                         currentOrder.addSandwich(selectedSandwich);
                         currentOrder.addItem();
 
@@ -110,17 +135,53 @@ public class OrderMenu {
                     }
                     break;
 
+
                 case 5:
                     if (currentOrder.getItemCount() == 0) {
-                        System.out.println("Your order is empty!");
+                        ConsoleUI.showError("Your order is empty!");
                         break;
                     }
 
-                    currentOrder.printItemPrices();
-                    currentOrder.saveReceipt();
+                    ConsoleUI.showHeader("Checkout");
+                    ConsoleUI.showInfo("Please review your order.");
 
-                    System.out.println("Completing order...");
-                    return;
+                    currentOrder.printItemPrices();
+
+                    ConsoleUI.showDivider();
+
+                    ConsoleUI.showOption(1, "Confirm Order");
+                    ConsoleUI.showOption(0, "Cancel Checkout");
+
+                    ConsoleUI.showDivider();
+                    ConsoleUI.showPrompt("Select an option: ");
+
+                    int checkoutChoice = read.nextInt();
+
+                    if (checkoutChoice == 1) {
+
+                        currentOrder.saveReceipt();
+
+                        ConsoleUI.showSuccess("Order completed!");
+                        ConsoleUI.showInfo(
+                                "Thank you for choosing DeliShoeDeli!"
+                        );
+
+                        return;
+
+                    } else if (checkoutChoice == 0) {
+
+                        ConsoleUI.showInfo("Order cancelled.");
+                        return;
+
+                    } else {
+
+                        ConsoleUI.showError(
+                                "Invalid checkout option. Returning to order menu."
+                        );
+                    }
+
+                    break;
+
 
                 case 0:
                     System.out.println("Order cancelled.");
