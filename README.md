@@ -19,6 +19,9 @@ Watch my DeliShoeDeli capstone project demonstration using Screencastify.
 The video provides a walkthrough of the application and its ordering functionality.
 
 ### [▶️ Watch the DeliShoeDeli Video Demonstration](https://app.screencastify.com/watch/s3oeV3oWvEYBjC5dY0LQ)
+## 🎥 DeliShoeDeli Demo
+
+![DeliShoeDeli Demo](images/Animation.gif)
 
 ## ✨ Application Features
 
