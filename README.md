@@ -21,7 +21,6 @@ The video provides a walkthrough of the application and its ordering functionali
 ### [▶️ Watch the DeliShoeDeli Video Demonstration](https://app.screencastify.com/watch/s3oeV3oWvEYBjC5dY0LQ)
 ## 🎥 DeliShoeDeli Demo
 
-## 🎥 DeliShoeDeli Demo
 
 ![DeliShoeDeli Demo](Images/Animation.gif)
 
