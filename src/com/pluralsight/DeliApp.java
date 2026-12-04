@@ -43,7 +43,6 @@ public class DeliApp {
                     );
             }
         }
-
         read.close();
     }
 }
