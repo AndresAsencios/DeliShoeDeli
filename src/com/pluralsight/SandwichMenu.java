@@ -1,4 +1,3 @@
-
 package com.pluralsight;
 
 import java.util.Scanner;
@@ -160,42 +159,67 @@ public class SandwichMenu {
         return sandwich;
     }
 
+
     public static int chooseSandwichSize(Scanner read) {
-        System.out.println("=== Choose Sandwich Size ===");
-        System.out.println("1) 4 inch");
-        System.out.println("2) 8 inch");
-        System.out.println("3) 12 inch");
-        System.out.print("Enter your choice: ");
+
+        ConsoleUI.showHeader("Choose Sandwich Size");
+
+        ConsoleUI.showOption(1, "4-inch Sandwich");
+        ConsoleUI.showOption(2, "8-inch Sandwich");
+        ConsoleUI.showOption(3, "12-inch Sandwich");
+
+        ConsoleUI.showDivider();
+        ConsoleUI.showPrompt("Select your sandwich size: ");
 
         int choice = read.nextInt();
 
         switch (choice) {
-            case 1: return 4;
-            case 2: return 8;
-            case 3: return 12;
+            case 1:
+                return 4;
+
+            case 2:
+                return 8;
+
+            case 3:
+                return 12;
+
             default:
-                System.out.println("Invalid size. Defaulting to 8 inches.");
+                ConsoleUI.showError(
+                        "Invalid size. Defaulting to 8 inches."
+                );
                 return 8;
         }
     }
 
+
+
     public static String chooseSandwichBread(Scanner read) {
-        System.out.println("=== Choose Bread ===");
-        System.out.println("1) White");
-        System.out.println("2) Wheat");
-        System.out.println("3) Rye");
-        System.out.println("4) Wrap");
-        System.out.print("Enter your choice: ");
+
+        ConsoleUI.showHeader("Choose Your Bread");
+
+        ConsoleUI.showOption(1, "White Bread");
+        ConsoleUI.showOption(2, "Wheat Bread");
+        ConsoleUI.showOption(3, "Rye Bread");
+        ConsoleUI.showOption(4, "Wrap");
+
+        ConsoleUI.showDivider();
+        ConsoleUI.showPrompt("Select your bread: ");
 
         int choice = read.nextInt();
 
         switch (choice) {
-            case 1: return "White";
-            case 2: return "Wheat";
-            case 3: return "Rye";
-            case 4: return "Wrap";
+            case 1:
+                return "White";
+            case 2:
+                return "Wheat";
+            case 3:
+                return "Rye";
+            case 4:
+                return "Wrap";
             default:
-                System.out.println("Invalid bread choice. Defaulting to White.");
+                ConsoleUI.showError(
+                        "Invalid bread choice. Defaulting to White."
+                );
                 return "White";
         }
     }

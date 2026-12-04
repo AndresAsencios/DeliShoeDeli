@@ -22,13 +22,9 @@ public class Order {
     }
     public double getTotalPrice() {
 
-        double total = 0;
-
-        for (PricedItem item : pricedItems) {
-            total += item.getPrice();
-        }
-
-        return total;
+        return pricedItems.stream()
+                .mapToDouble(PricedItem::getPrice)
+                .sum();
     }
 
     public void addItem() {
@@ -44,7 +40,9 @@ public class Order {
         addPricedItem(sandwichName);
     }
     public int getSandwichCount() {
-        return sandwiches.size();
+        return (int) pricedItems.stream()
+                .filter(item -> item instanceof Sandwich)
+                .count();
     }
     public Sandwich getSandwich(int index) {
         return sandwiches.get(index);
@@ -62,11 +60,14 @@ public class Order {
         desserts.add(selectedDessert);
         addPricedItem(selectedDessert);
     }
+
     public void printItemPrices() {
 
-        System.out.println("========== DELISHOEDELI RECEIPT ==========");
+        ConsoleUI.showHeader("DeliShoeDeli Receipt");
 
-        for (Sandwich sandwich : sandwiches) {
+        // Stream 1: Sandwiches
+        sandwiches.stream().forEach(sandwich -> {
+
             System.out.printf(
                     "%d\" %s - $%.2f%n",
                     sandwich.getSize(),
@@ -74,48 +75,64 @@ public class Order {
                     sandwich.getPrice()
             );
 
-            System.out.println("Bread: " + sandwich.getBread());
-            System.out.println("Toppings: " + sandwich.getToppings());
-        }
-
-        for (Drink drink : drinks) {
-            System.out.printf(
-                    "%s %s - $%.2f%n",
-                    drink.getSize(),
-                    drink.getFlavor(),
-                    drink.getPrice()
+            System.out.println(
+                    "Bread: " + sandwich.getBread()
             );
-        }
 
-        for (Chips chip : chips) {
-            System.out.printf(
-                    "Chips (%s) - $%.2f%n",
-                    chip.getType(),
-                    chip.getPrice()
+            System.out.println(
+                    "Toppings: " + sandwich.getToppings()
             );
-        }
-
-        for (Dessert dessert : desserts) {
-            System.out.printf(
-                    "%s - $%.2f%n",
-                    dessert.getName(),
-                    dessert.getPrice()
+            System.out.println(
+                    "Toasted: " + (sandwich.isToasted() ? "Yes" : "No")
             );
-        }
+        });
 
-        System.out.println("------------------------------------------");
+        // Stream 2: Drinks
+        drinks.stream().forEach(drink ->
+                System.out.printf(
+                        "%s %s - $%.2f%n",
+                        drink.getSize(),
+                        drink.getFlavor(),
+                        drink.getPrice()
+                )
+        );
 
-        System.out.printf("TOTAL: $%.2f%n", getTotalPrice());
+        // Stream 3: Chips
+        chips.stream().forEach(chip ->
+                System.out.printf(
+                        "Chips (%s) - $%.2f%n",
+                        chip.getType(),
+                        chip.getPrice()
+                )
+        );
 
-        System.out.println("==========================================");
+        // Stream 4: Desserts
+        desserts.stream().forEach(dessert ->
+                System.out.printf(
+                        "%s - $%.2f%n",
+                        dessert.getName(),
+                        dessert.getPrice()
+                )
+        );
+
+        ConsoleUI.showDivider();
+
+        System.out.printf(
+                "TOTAL: $%.2f%n",
+                getTotalPrice()
+        );
+
+        ConsoleUI.showSuccess("Thank you for your order!");
     }
+
     public void saveReceipt() {
         String timestamp = LocalDateTime.now()
-                .format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss-SSS"));
+                .format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss"));
 
         Path receiptFolder = Path.of("receipts");
+
         Path receiptFile = receiptFolder.resolve(
-                "receipt-" + timestamp + "-" + System.nanoTime() + ".txt"
+                timestamp + ".txt"
         );
 
         StringBuilder receipt = new StringBuilder();
@@ -132,6 +149,9 @@ public class Order {
 
             receipt.append("Bread: ").append(sandwich.getBread()).append("\n");
             receipt.append("Toppings: ").append(sandwich.getToppings()).append("\n");
+            receipt.append("Toasted: ")
+                    .append(sandwich.isToasted() ? "Yes" : "No")
+                    .append("\n");
         }
 
         for (Drink drink : drinks) {
@@ -167,11 +187,17 @@ public class Order {
             Files.createDirectories(receiptFolder);
             Files.writeString(receiptFile, receipt.toString());
 
-            System.out.println("Receipt saved to: "
-                    + receiptFile.toAbsolutePath());
+            ConsoleUI.showDivider();
+            ConsoleUI.showSuccess("Receipt saved successfully!");
+
+            ConsoleUI.showInfo(
+                    "Location: " + receiptFile.toAbsolutePath()
+            );
 
         } catch (IOException e) {
-            System.out.println("Unable to save receipt: " + e.getMessage());
+            ConsoleUI.showError(
+                    "Unable to save receipt: " + e.getMessage()
+            );
         }
     }
 }
