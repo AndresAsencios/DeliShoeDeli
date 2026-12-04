@@ -123,6 +123,19 @@ public class DeliApp {
                     }
                     break;
                 case 5:
+                    if (currentOrder.getItemCount() == 0) {
+                        System.out.println("Your order is empty!");
+                        System.out.println("Please add an item before checkout.");
+                        break;
+                    }
+
+                    System.out.println("=== Checkout ===");
+
+                    System.out.printf(
+                            "Order Total: $%.2f%n",
+                            currentOrder.getTotalPrice()
+                    );
+
                     System.out.println("Completing order...");
                     return;
 
@@ -539,6 +552,7 @@ public class DeliApp {
             }
         }
     }
+
     private static Drink chooseDrink(Scanner read) {
 
         System.out.println("=== Choose a Drink ===");
@@ -577,6 +591,7 @@ public class DeliApp {
         String size = chooseDrinkSize(read);
         return new Drink(size, flavor);
     }
+
     private static String chooseDrinkSize(Scanner read) {
 
         System.out.println("=== Choose Drink Size ===");
@@ -594,6 +609,7 @@ public class DeliApp {
             default -> "Medium";
         };
     }
+
     private static Chips chooseChips(Scanner read) {
 
         System.out.println("=== Choose Chips ===");
@@ -606,14 +622,23 @@ public class DeliApp {
 
         int choice = read.nextInt();
 
-        String type;
+        ChipType type;
 
         switch (choice) {
-            case 1: type = "Plain"; break;
-            case 2: type = "BBQ"; break;
-            case 3: type = "Sour Cream & Onion"; break;
-            case 4: type = "Salt & Vinegar"; break;
-            case 0: return null;
+            case 1:
+                type = ChipType.PLAIN;
+                break;
+            case 2:
+                type = ChipType.BBQ;
+                break;
+            case 3:
+                type = ChipType.SOUR_CREAM_ONION;
+                break;
+            case 4:
+                type = ChipType.SALT_VINEGAR;
+                break;
+            case 0:
+                return null;
             default:
                 System.out.println("Invalid chips choice.");
                 return null;
@@ -621,6 +646,7 @@ public class DeliApp {
 
         return new Chips(type);
     }
+
     private static Dessert chooseDessert(Scanner read) {
 
         System.out.println("=== Choose Dessert ===");
@@ -637,24 +663,23 @@ public class DeliApp {
 
         switch (choice) {
             case 1:
-                name = "Chocolate Chip Cookie";
-                break;
+                return new Dessert(DessertType.ALEXIS_COOKIE);
+
             case 2:
-                name = "Hassieb's Baklava";
-                break;
+                return new Dessert(DessertType.HASSIEBS_BAKLAVA);
+
             case 3:
-                name = "Leo's Lemon Cake Slice";
-                break;
+                return new Dessert(DessertType.LEOS_LEMON_CAKE);
+
             case 4:
-                name = "Fana's Himbasha";
-                break;
+                return new Dessert(DessertType.FANAS_HIMBASHA);
+
             case 0:
                 return null;
+
             default:
                 System.out.println("Invalid dessert choice.");
                 return null;
         }
-
-        return new Dessert(name);
     }
 }
