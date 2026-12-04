@@ -1,14 +1,19 @@
 package com.pluralsight;
 
-public class Chips {
+public class Chips implements PricedItem {
 
-    private String type;
+    private ChipType type;
 
-    public Chips(String type) {
+    public Chips(ChipType type) {
         this.type = type;
     }
 
-    public String getType() {
+    public ChipType getType() {
         return type;
+    }
+
+    @Override
+    public double getPrice() {
+        return type.getPrice();
     }
 }

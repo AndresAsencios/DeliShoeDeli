@@ -1,14 +1,19 @@
 package com.pluralsight;
 
-public class Dessert {
+public class Dessert implements PricedItem {
 
-    private String name;
+    private DessertType type;
 
-    public Dessert(String name) {
-        this.name = name;
+    public Dessert(DessertType type) {
+        this.type = type;
     }
 
     public String getName() {
-        return name;
+        return type.toString();
+    }
+
+    @Override
+    public double getPrice() {
+        return type.getPrice();
     }
 }
