@@ -440,30 +440,56 @@ public class DeliApp {
         System.out.print("Enter your choice: ");
 
         int meatChoice = read.nextInt();
+        String selectedMeat = "";
 
         switch (meatChoice) {
             case 1:
-                sandwich.addTopping("Steak");
+                selectedMeat = "Steak";
+                sandwich.addTopping(selectedMeat);
                 break;
             case 2:
-                sandwich.addTopping("Ham");
+                selectedMeat = "Ham";
+                sandwich.addTopping(selectedMeat);
                 break;
             case 3:
-                sandwich.addTopping("Salami");
+                selectedMeat = "Salami";
+                sandwich.addTopping(selectedMeat);
                 break;
             case 4:
-                sandwich.addTopping("Roast Beef");
+                selectedMeat = "Roast Beef";
+                sandwich.addTopping(selectedMeat);
                 break;
             case 5:
-                sandwich.addTopping("Chicken");
+                selectedMeat = "Chicken";
+                sandwich.addTopping(selectedMeat);
                 break;
             case 6:
-                sandwich.addTopping("Bacon");
+                selectedMeat = "Bacon";
+                sandwich.addTopping(selectedMeat);
                 break;
             case 0:
                 break;
             default:
                 System.out.println("Invalid meat choice.");
+        }
+        if (!selectedMeat.isEmpty()) {
+            for (int i = 0; i < 2; i++) {
+                System.out.print("Would you like extra meat? (yes/no): ");
+                String answer = read.next();
+
+                if (!answer.equalsIgnoreCase("yes")) {
+                    break;
+                }
+
+                boolean accepted = sandwich.addExtraMeat();
+
+                if (accepted) {
+                    sandwich.addTopping("Extra " + selectedMeat);
+                    System.out.println("Extra " + selectedMeat + " added!");
+                } else {
+                    break;
+                }
+            }
         }
     }
 
@@ -478,23 +504,48 @@ public class DeliApp {
 
         int cheeseChoice = read.nextInt();
 
+        String selectedCheese = "";
+
         switch (cheeseChoice) {
             case 1:
-                sandwich.addTopping("American");
+                selectedCheese = "American";
+                sandwich.addTopping(selectedCheese);
                 break;
             case 2:
-                sandwich.addTopping("Provolone");
+                selectedCheese = "Provolone";
+                sandwich.addTopping(selectedCheese);
                 break;
             case 3:
-                sandwich.addTopping("Cheddar");
+                selectedCheese = "Cheddar";
+                sandwich.addTopping(selectedCheese);
                 break;
             case 4:
-                sandwich.addTopping("Swiss");
+                selectedCheese = "Swiss";
+                sandwich.addTopping(selectedCheese);
                 break;
             case 0:
                 break;
             default:
                 System.out.println("Invalid cheese choice.");
+        }
+        if (!selectedCheese.isEmpty()) {
+            for (int i = 0; i < 2; i++) {
+                System.out.print("Would you like extra cheese? (yes/no): ");
+                String answer = read.next();
+
+                if (!answer.equalsIgnoreCase("yes")) {
+                    break;
+                }
+
+                boolean accepted = sandwich.addExtraCheese();
+
+                if (accepted) {
+                    sandwich.addTopping("Extra " + selectedCheese);
+                    System.out.println("Extra " + selectedCheese + " added!");
+                } else {
+                    break;
+                }
+            }
         }
     }
 
